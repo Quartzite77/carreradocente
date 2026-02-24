@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Tarjetas Interactivas - Carrera Docente y Didáctica</title>
+<style>
+  :root{--bg:#0b1020;--card:#121a33;--ink:#eaf0ff;--muted:#a9b6da;--line:#223058;--accent:#7aa7ff}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink);padding:18px}
+  .wrap{max-width:980px;margin:0 auto}
+  h1{font-size:20px;margin:0 0 10px}
+  p.note{margin:0 0 16px;color:var(--muted);font-size:13px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+  .card{perspective:1200px}
+  .inner{position:relative;width:100%;min-height:210px;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+  .card.flip .inner{transform:rotateY(180deg)}
+  .face{position:absolute;inset:0;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;backface-visibility:hidden;display:flex;flex-direction:column;gap:10px}
+  .back{transform:rotateY(180deg)}
+  .tag{display:inline-flex;align-self:flex-start;gap:8px;align-items:center;font-size:12px;color:var(--muted);border:1px solid var(--line);padding:6px 10px;border-radius:999px}
+  .tag b{color:var(--ink)}
+  .title{font-size:16px;margin:0}
+  .bullets{margin:0;padding-left:18px;color:var(--muted);font-size:13px;line-height:1.35}
+  .bullets li{margin:6px 0}
+  .btnrow{margin-top:auto;display:flex;gap:10px;flex-wrap:wrap}
+  button{cursor:pointer;border:1px solid var(--line);background:transparent;color:var(--ink);padding:9px 10px;border-radius:12px;font-size:13px}
+  button.primary{border-color:rgba(122,167,255,.5);box-shadow:0 0 0 2px rgba(122,167,255,.12) inset}
+  button:hover{border-color:rgba(122,167,255,.7)}
+  .mini{font-size:12px;color:var(--muted);margin:0}
+  .kbd{font-family:ui-monospace,Consolas,monospace;color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Tarjetas: Carrera Docente y Didáctica</h1>
+  <p class="note">Haz clic en <span class="kbd">Ver detalle</span> para girar cada tarjeta. Texto para uso educativo.</p>
+
+  <div class="grid" id="grid">
+
+    <!-- 1 -->
+    <section class="card" data-card>
+      <div class="inner">
+        <div class="face front">
+          <span class="tag"><b>Tema</b> Carrera Docente</span>
+          <h2 class="title">¿Para qué existe?</h2>
+          <p class="mini">Define reglas del sistema docente del MEP.</p>
+          <div class="btnrow">
+            <button class="primary" data-toggle>Ver detalle</button>
+            <button data-close>Cerrar</button>
+          </div>
+        </div>
+        <div class="face back">
+          <h2 class="title">Función principal</h2>
+          <ul class="bullets">
+            <li>Ordena el ingreso, permanencia, ascenso y salida del personal docente.</li>
+            <li>Busca dar estabilidad y respaldar derechos laborales.</li>
+            <li>Promueve la profesionalización bajo marco legal del servicio civil.</li>
+          </ul>
+          <div class="btnrow">
+            <button class="primary" data-toggle>Volver</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2 -->
+    <section class="card" data-card>
+      <div class="inner">
+        <div class="face front">
+          <span class="tag"><b>Tema</b> Control y deberes</span>
+          <h2 class="title">Conducta profesional</h2>
+          <p class="mini">Lo que se espera del docente.</p>
+          <div class="btnrow">
+            <button class="primary" data-toggle>Ver detalle</button>
+            <button data-close>Cerrar</button>
+          </div>
+        </div>
+        <div class="face back">
+          <h2 class="title">Derechos, deberes y supervisión</h2>
+          <ul class="bullets">
+            <li>Se enfatiza ética, puntualidad y responsabilidad.</li>
+            <li>Se limitan acciones que dañen la profesión o la función pública.</li>
+            <li>El régimen disciplinario y el Tribunal de Carrera Docente aplican procesos y sanciones.</li>
+          </ul>
+          <div class="btnrow">
+            <button class="primary" data-toggle>Volver</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 -->
+    <section class="card" data-card>
+      <div class="inner">
+        <div class="face front">
+          <span class="tag"><b>Tema</b> Ingreso y evaluación</span>
+          <h2 class="title">Ruta de avance</h2>
+          <p class="mini">Cómo se entra y se progresa.</p>
+          <div class="btnrow">
+            <button class="primary" data-toggle>Ver detalle</button>
+            <button data-close>Cerrar</button>
+          </div>
+        </div>
+        <div class="face back">
+          <h2 class="title">Ingreso, escalafón y evaluación</h2>
+          <ul class="bullets">
+            <li>El ingreso se realiza por concursos y méritos.</li>
+            <li>La clasificación considera formación y experiencia.</li>
+            <li>La evaluación anual mide desempeño y puede habilitar ascensos, incentivos y estabilidad.</li>
+          </ul>
+          <div class="btnrow">
+            <button class="primary" data-toggle>Volver</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 -->
+    <section class="card" data-card>
+      <div class="inner">
+        <div class="face front">
+          <span class="tag"><b>Tema</b> Didáctica</span>
+          <h2 class="title">Técnicas</h2>
+          <p class="mini">Herramientas para organizar y aprender.</p>
+          <div class="btnrow">
+            <button class="primary" data-toggle>Ver detalle</button>
+            <button data-close>Cerrar</button>
+          </div>
+        </div>
+        <div class="face back">
+          <h2 class="title">Técnicas didácticas</h2>
+          <ul class="bullets">
+            <li>Ayudan a ordenar ideas y sintetizar información.</li>
+            <li>Impulsan pensamiento crítico con dinámicas como árbol de ideas, cineforo, foros, demostraciones, gamificación y crucigramas.</li>
+          </ul>
+          <div class="btnrow">
+            <button class="primary" data-toggle>Volver</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 -->
+    <section class="card" data-card>
+      <div class="inner">
+        <div class="face front">
+          <span class="tag"><b>Tema</b> Habilidades</span>
+          <h2 class="title">Lo que se busca desarrollar</h2>
+          <p class="mini">Resultados del proceso didáctico.</p>
+          <div class="btnrow">
+            <button class="primary" data-toggle>Ver detalle</button>
+            <button data-close>Cerrar</button>
+          </div>
+        </div>
+        <div class="face back">
+          <h2 class="title">Habilidades clave</h2>
+          <ul class="bullets">
+            <li>Fortalecimiento lógico y crítico.</li>
+            <li>Comunicación oral y escrita.</li>
+            <li>Creatividad e investigación.</li>
+            <li>Trabajo colaborativo, resolución de problemas y autonomía.</li>
+          </ul>
+          <div class="btnrow">
+            <button class="primary" data-toggle>Volver</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 -->
+    <section class="card" data-card>
+      <div class="inner">
+        <div class="face front">
+          <span class="tag"><b>Tema</b> Plantilla MEP</span>
+          <h2 class="title">Cómo se planifica</h2>
+          <p class="mini">Elementos básicos del planeamiento.</p>
+          <div class="btnrow">
+            <button class="primary" data-toggle>Ver detalle</button>
+            <button data-close>Cerrar</button>
+          </div>
+        </div>
+        <div class="face back">
+          <h2 class="title">Estructura de la plantilla</h2>
+          <ul class="bullets">
+            <li>Incluye aprendizajes esperados: objetivos, habilidades y contenidos.</li>
+            <li>Define indicadores de evaluación (conductas observables).</li>
+            <li>Propone estrategias de mediación: actividades secuenciales, variadas y ajustadas al ritmo del estudiante.</li>
+          </ul>
+          <div class="btnrow">
+            <button class="primary" data-toggle>Volver</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<script>
+  // Click para girar tarjetas (ideal para Canva/embeds)
+  const cards = document.querySelectorAll("[data-card]");
+  cards.forEach(card => {
+    const toggles = card.querySelectorAll("[data-toggle]");
+    const closeBtn = card.querySelector("[data-close]");
+    toggles.forEach(btn => btn.addEventListener("click", () => card.classList.toggle("flip")));
+    if (closeBtn) closeBtn.addEventListener("click", () => card.classList.remove("flip"));
+  });
+
+  // Extra: cerrar otras tarjetas al abrir una (opcional, suave)
+  document.addEventListener("click", (e) => {
+    const isToggle = e.target.matches("[data-toggle]");
+    if (!isToggle) return;
+    const current = e.target.closest("[data-card]");
+    cards.forEach(c => { if (c !== current) c.classList.remove("flip"); });
+  });
+</script>
+</body>
+</html>
